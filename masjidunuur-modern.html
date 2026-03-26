@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Masjid Al Nuur ICC — Kansas City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0d1117;--ivory:#f5f0e8;--cream:#ede8dc;
+  --gold:#b8973a;--gold-light:#d4af5a;--gold-pale:#f0e4b8;
+  --green:#0d5c34;--green-dark:#0a4227;--green-mid:#1a7a4a;
+  --text:#2a2418;--muted:#6b6254;--border:rgba(184,151,58,0.2);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--ivory);color:var(--text);overflow-x:hidden}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;height:72px;
+  background:rgba(10,66,39,0.97);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(184,151,58,0.2);
+}
+.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-logo{width:46px;height:46px;border-radius:6px;overflow:hidden;flex-shrink:0}
+.nav-logo img{width:100%;height:100%;object-fit:cover}
+.nav-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:#fff;letter-spacing:.04em;line-height:1.2}
+.nav-name span{color:var(--gold-light)}
+.nav-links{display:flex;gap:1.5rem;list-style:none;align-items:center}
+.nav-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--gold-light)}
+.nav-cta{background:var(--gold)!important;color:var(--green-dark)!important;padding:8px 18px;border-radius:2px;font-weight:600!important}
+.nav-cta:hover{background:var(--gold-light)!important}
+.nav-menu-btn{display:none;background:none;border:none;cursor:pointer;color:#fff;padding:4px}
+.nav-menu-btn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;background:var(--green);
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+.hero-geo{
+  position:absolute;inset:0;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z' fill='none' stroke='%23d4af5a' stroke-width='1'/%3E%3Cpath d='M40 10 L70 40 L40 70 L10 40 Z' fill='none' stroke='%23d4af5a' stroke-width='.5'/%3E%3Ccircle cx='40' cy='40' r='15' fill='none' stroke='%23d4af5a' stroke-width='.5'/%3E%3C/svg%3E");
+}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(184,151,58,.07) 0%,transparent 60%)}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:8rem 4rem 4rem 6rem;position:relative;z-index:2}
+.hero-eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:12px;animation:fadeUp .7s .2s both}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--gold)}
+.hero-arabic{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,3rem);font-weight:300;color:var(--gold-light);letter-spacing:.08em;margin-bottom:.5rem;direction:rtl;animation:fadeUp .7s .35s both}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5vw,4.5rem);font-weight:300;color:#fff;line-height:1.05;margin-bottom:2rem;animation:fadeUp .7s .5s both}
+.hero-title em{font-style:italic;color:var(--gold-light)}
+.hero-desc{font-size:1rem;font-weight:300;color:rgba(255,255,255,.6);line-height:1.8;max-width:420px;margin-bottom:3rem;animation:fadeUp .7s .65s both}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .7s .8s both}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--green-dark);padding:14px 28px;text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;transition:all .25s}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(184,151,58,.4);color:#fff;padding:14px 28px;text-decoration:none;font-size:.8rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;transition:all .25s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold-light)}
+
+/* Prayer card */
+.hero-right{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:8rem 4rem 4rem}
+.prayer-card{background:rgba(10,66,39,.7);backdrop-filter:blur(20px);border:1px solid rgba(184,151,58,.25);border-radius:8px;padding:2.5rem;width:100%;max-width:360px;animation:fadeUp .7s .6s both}
+.prayer-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1.25rem;border-bottom:1px solid rgba(184,151,58,.15)}
+.prayer-card-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:#fff}
+.prayer-date{font-size:.75rem;color:var(--gold);text-align:right;line-height:1.4}
+.prayer-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,.04);gap:1rem}
+.prayer-row:last-child{border-bottom:none}
+.prayer-name{font-size:.85rem;font-weight:500;color:rgba(255,255,255,.8);letter-spacing:.04em}
+.prayer-time{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold-light);min-width:60px;text-align:right}
+.prayer-iqama{font-size:.72rem;color:rgba(255,255,255,.3);min-width:50px;text-align:right}
+.prayer-row.active .prayer-name{color:var(--gold)}
+.prayer-row.active .prayer-time{color:#fff;font-weight:600}
+.prayer-app-links{display:flex;gap:.75rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(184,151,58,.15)}
+.app-badge{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border:1px solid rgba(184,151,58,.2);border-radius:4px;text-decoration:none;color:rgba(255,255,255,.6);font-size:.72rem;font-weight:500;letter-spacing:.04em;transition:all .2s}
+.app-badge:hover{border-color:var(--gold);color:var(--gold-light)}
+.app-badge svg{width:14px;height:14px;fill:currentColor}
+
+/* ===== DIVIDER ===== */
+.gold-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.35}
+
+/* ===== SHARED SECTION STYLES ===== */
+.section-label{font-size:.7rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:12px}
+.section-label::before{content:'';display:block;width:32px;height:1px;background:var(--gold)}
+.section-heading{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,3.5vw,3.2rem);font-weight:300;color:var(--green);line-height:1.1;margin-bottom:1rem}
+.section-heading em{font-style:italic;color:var(--gold)}
+.section-sub{font-size:.92rem;color:var(--muted);max-width:520px;line-height:1.8;margin-bottom:3rem}
+
+/* ===== PILLARS ===== */
+.pillars{background:var(--ivory);padding:7rem 6rem}
+.pillars-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5px;background:var(--border);border:1.5px solid var(--border);border-radius:4px;overflow:hidden}
+.pillar-item{background:var(--ivory);padding:2.5rem 1.75rem;position:relative;transition:background .3s;cursor:default}
+.pillar-item:hover{background:var(--cream)}
+.pillar-item:hover .pillar-icon-wrap{background:var(--gold)}
+.pillar-item:hover .pillar-icon-wrap svg{stroke:var(--green-dark)}
+.pillar-num{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:300;color:rgba(184,151,58,.1);line-height:1;position:absolute;top:1.25rem;right:1.5rem}
+.pillar-icon-wrap{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:2px;margin-bottom:1.5rem;transition:background .3s}
+.pillar-icon-wrap svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.5;transition:stroke .3s}
+.pillar-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--green);margin-bottom:.4rem}
+.pillar-arabic{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);margin-bottom:.75rem;direction:rtl}
+.pillar-desc{font-size:.8rem;color:var(--muted);line-height:1.75}
+
+/* ===== ABOUT ===== */
+.about{background:var(--green);display:grid;grid-template-columns:1fr 1fr;min-height:600px;position:relative;overflow:hidden}
+.about-geo{position:absolute;inset:0;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z' fill='none' stroke='%23d4af5a' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='15' fill='none' stroke='%23d4af5a' stroke-width='.5'/%3E%3C/svg%3E")}
+.about-image-side{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--green-dark)}
+.mosque-svg{width:70%;max-width:340px;opacity:.55}
+.about-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,66,39,.3),rgba(13,17,23,.5));display:flex;align-items:flex-end;padding:3rem}
+.about-quote{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;font-weight:300;color:#fff;line-height:1.5;max-width:360px;border-left:2px solid var(--gold);padding-left:1.5rem}
+.about-content{padding:6rem 5rem;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.about-content .section-heading{color:#fff}
+.about-body{font-size:.9rem;font-weight:300;color:rgba(255,255,255,.65);line-height:1.9;margin-bottom:1.25rem}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:2.5rem 0;padding:2rem 0;border-top:1px solid rgba(184,151,58,.15);border-bottom:1px solid rgba(184,151,58,.15)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--gold-light);line-height:1;margin-bottom:.25rem}
+.stat-label{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+
+/* ===== AUDIO LIBRARY ===== */
+.audio-library{background:var(--ink);padding:7rem 6rem}
+.audio-library .section-heading{color:#fff}
+.audio-library .section-sub{color:rgba(255,255,255,.45)}
+
+/* Tab bar */
+.audio-tabs{display:flex;gap:0;margin-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.audio-tab{padding:.85rem 1.5rem;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;border-bottom:2px solid transparent;white-space:nowrap}
+.audio-tab:hover{color:rgba(255,255,255,.7)}
+.audio-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* Audio panel */
+.audio-panel{display:none}
+.audio-panel.active{display:block}
+.audio-search-wrap{position:relative;margin-bottom:1.5rem}
+.audio-search{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:.75rem 1rem .75rem 2.75rem;color:#fff;font-family:'Jost',sans-serif;font-size:.85rem;outline:none;transition:border .2s}
+.audio-search:focus{border-color:rgba(184,151,58,.4)}
+.audio-search::placeholder{color:rgba(255,255,255,.25)}
+.audio-search-icon{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:rgba(255,255,255,.3);fill:none;stroke-width:2}
+
+.audio-list{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:4px;overflow:hidden;max-height:600px;overflow-y:auto}
+.audio-list::-webkit-scrollbar{width:4px}
+.audio-list::-webkit-scrollbar-track{background:transparent}
+.audio-list::-webkit-scrollbar-thumb{background:rgba(184,151,58,.3);border-radius:2px}
+
+.audio-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:rgba(255,255,255,.02);transition:background .2s;border-bottom:1px solid rgba(255,255,255,.03)}
+.audio-item:last-child{border-bottom:none}
+.audio-item:hover{background:rgba(184,151,58,.06)}
+.audio-item.playing{background:rgba(184,151,58,.1)}
+.audio-num-badge{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:rgba(184,151,58,.3);min-width:32px;text-align:right;flex-shrink:0}
+.audio-info{flex:1;min-width:0}
+.audio-title{font-size:.85rem;font-weight:500;color:rgba(255,255,255,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audio-item.playing .audio-title{color:var(--gold-light)}
+.audio-subtitle{font-size:.72rem;color:rgba(255,255,255,.3);margin-top:.15rem;letter-spacing:.04em}
+.audio-play-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(184,151,58,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;flex-shrink:0;background:transparent}
+.audio-play-btn:hover{background:var(--gold);border-color:var(--gold)}
+.audio-play-btn:hover svg{stroke:var(--green-dark)}
+.audio-play-btn svg{width:13px;height:13px;stroke:var(--gold);fill:none;stroke-width:2;transition:stroke .2s}
+.audio-item.playing .audio-play-btn{background:var(--gold);border-color:var(--gold)}
+.audio-item.playing .audio-play-btn svg{stroke:var(--green-dark)}
+.audio-unavail{width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0;opacity:.2;cursor:default}
+.audio-unavail svg{width:14px;height:14px;stroke:rgba(255,255,255,.5);fill:none;stroke-width:2}
+
+/* Now playing bar */
+.now-playing{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(10,66,39,.97);backdrop-filter:blur(20px);border-top:1px solid rgba(184,151,58,.2);padding:1rem 3rem;display:none;align-items:center;gap:1.5rem}
+.now-playing.visible{display:flex}
+.now-playing-info{flex:1;min-width:0}
+.now-playing-title{font-size:.85rem;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-playing-cat{font-size:.72rem;color:var(--gold);letter-spacing:.06em;margin-top:.15rem}
+.now-playing-controls{display:flex;align-items:center;gap:.75rem}
+.ctrl-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(184,151,58,.3);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.ctrl-btn:hover{background:var(--gold);border-color:var(--gold)}
+.ctrl-btn:hover svg{stroke:var(--green-dark)}
+.ctrl-btn svg{width:16px;height:16px;stroke:rgba(255,255,255,.7);fill:none;stroke-width:2;transition:stroke .2s}
+.ctrl-btn.play-pause svg{width:14px;height:14px}
+.ctrl-btn.close-btn{border:none;opacity:.5}
+.ctrl-btn.close-btn:hover{opacity:1;background:rgba(255,255,255,.1)}
+audio#mainPlayer{display:none}
+.np-progress{flex:1;max-width:280px}
+.np-progress-bar{width:100%;height:3px;background:rgba(255,255,255,.1);border-radius:2px;cursor:pointer;appearance:none;outline:none}
+.np-progress-bar::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:var(--gold);cursor:pointer}
+.np-time{font-size:.7rem;color:rgba(255,255,255,.4);min-width:80px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* ===== VIDEO ===== */
+.video-section{background:var(--green);padding:7rem 6rem;position:relative;overflow:hidden}
+.video-section .section-heading{color:#fff}
+.video-section .section-sub{color:rgba(255,255,255,.45)}
+.video-frame-wrap{margin-top:3rem;border:1px solid rgba(184,151,58,.2);border-radius:6px;overflow:hidden;position:relative;z-index:2}
+.video-frame-header{padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.35);border-bottom:1px solid rgba(184,151,58,.12)}
+.video-frame-title{font-size:.78rem;font-weight:500;letter-spacing:.08em;color:rgba(255,255,255,.5);text-transform:uppercase}
+.video-open-link{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:gap .2s}
+.video-open-link:hover{gap:10px}
+.video-frame-wrap iframe{display:block;width:100%;height:620px;border:none}
+
+/* ===== PROGRAMS ===== */
+.programs{background:var(--cream);padding:7rem 6rem}
+.programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+.program-card{background:var(--ivory);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.program-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(13,92,52,.1)}
+.program-card-top{height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.pc-quran{background:linear-gradient(135deg,var(--green-dark),var(--green))}
+.pc-community{background:linear-gradient(135deg,#2a1a0d,#5c3d1a)}
+.pc-youth{background:linear-gradient(135deg,#0d2a1a,#1a5c3d)}
+.pc-audio{background:linear-gradient(135deg,#1a0d2a,#3d1a5c)}
+.pc-events{background:linear-gradient(135deg,#2a1a0d,#7a4a1a)}
+.pc-dikri{background:linear-gradient(135deg,#0d1a2a,#1a3d5c)}
+.program-card-top-label{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:rgba(255,255,255,.1);position:absolute;letter-spacing:.05em}
+.program-icon{width:52px;height:52px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+.program-icon svg{width:24px;height:24px;stroke:rgba(255,255,255,.8);fill:none;stroke-width:1.5}
+.program-card-body{padding:1.75rem}
+.program-card-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--green);margin-bottom:.5rem}
+.program-card-desc{font-size:.82rem;color:var(--muted);line-height:1.75;margin-bottom:1.25rem}
+.program-link{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:gap .2s}
+.program-link:hover{gap:10px}
+
+/* ===== DONATE ===== */
+.donate-strip{background:var(--gold);padding:5rem 6rem;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4rem}
+.donate-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:300;color:var(--green-dark);line-height:1.2;margin-bottom:.75rem}
+.donate-title strong{font-weight:700}
+.donate-verse{font-style:italic;font-size:.9rem;color:rgba(10,66,39,.65)}
+.btn-donate{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;padding:16px 36px;text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;white-space:nowrap;transition:all .25s}
+.btn-donate:hover{background:var(--green-dark);transform:translateY(-1px)}
+
+/* ===== FOOTER ===== */
+footer{background:var(--ink);padding:5rem 6rem 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:4rem}
+.footer-logo-wrap{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem}
+.footer-logo{width:44px;height:44px;border-radius:6px;overflow:hidden;flex-shrink:0}
+.footer-logo img{width:100%;height:100%;object-fit:cover}
+.footer-brand-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:#fff}
+.footer-tagline{font-size:.85rem;color:rgba(255,255,255,.35);line-height:1.8;max-width:280px;margin-bottom:1.5rem}
+.footer-address{font-size:.8rem;color:rgba(255,255,255,.35);line-height:1.9}
+.footer-address strong{color:rgba(255,255,255,.55);font-weight:500}
+.footer-col-title{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:.75rem}
+.footer-links a{font-size:.82rem;color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--gold-light)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:2rem;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:.75rem;color:rgba(255,255,255,.2)}
+.footer-tax{font-size:.75rem;color:var(--gold);opacity:.6}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1100px){
+  .pillars-grid{grid-template-columns:repeat(3,1fr)}
+  .programs-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .audio-tabs{gap:0}
+  .audio-tab{padding:.7rem 1rem;font-size:.7rem}
+}
+@media(max-width:800px){
+  nav{padding:0 1.25rem}
+  .nav-links{display:none}
+  .nav-menu-btn{display:block}
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:7rem 1.5rem 4rem}
+  .pillars{padding:4rem 1.5rem}
+  .pillars-grid{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr}
+  .about-image-side{display:none}
+  .about-content{padding:4rem 1.5rem}
+  .audio-library{padding:4rem 1.5rem}
+  .video-section{padding:4rem 1.5rem}
+  .video-frame-wrap iframe{height:400px}
+  .programs{padding:4rem 1.5rem}
+  .programs-grid{grid-template-columns:1fr}
+  .donate-strip{grid-template-columns:1fr;padding:4rem 1.5rem;gap:2rem}
+  footer{padding:4rem 1.5rem 2rem}
+  .footer-grid{grid-template-columns:1fr;gap:2rem}
+  .now-playing{padding:1rem 1.25rem;gap:1rem}
+  .np-progress{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">
+      <img src="https://www.masjidunuurkc.org/wp-content/uploads/2021/12/cropped-Slide1-2.png" alt="Masjid Al Nuur ICC"/>
+    </div>
+    <div class="nav-name">Masjid Al <span>Nuur</span> ICC</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#pillars">Islam</a></li>
+    <li><a href="#audio">Audio</a></li>
+    <li><a href="#video">Video</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="https://www.masjidunuurkc.org/news-events/" target="_blank">Events</a></li>
+    <li><a href="https://www.masjidunuurkc.org/nala-soo-xiriir-contact-us/" target="_blank">Contact</a></li>
+    <li><a href="#donate" class="nav-cta">Donate</a></li>
+  </ul>
+  <button class="nav-menu-btn" aria-label="Menu">
+    <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-geo"></div><div class="hero-glow"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Kansas City, Missouri</div>
+    <div class="hero-arabic">مسجد النور</div>
+    <h1 class="hero-title">Masjid Al <em>Nuur</em><br>Islamic Community<br>Center</h1>
+    <p class="hero-desc">A home for worship, learning, and community in the heart of Kansas City. Rooted in faith, open to all.</p>
+    <div class="hero-actions">
+      <a href="#audio" class="btn-primary">Listen to Lectures</a>
+      <a href="https://www.masjidunuurkc.org/nala-soo-xiriir-contact-us/" target="_blank" class="btn-outline">Visit Us</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="prayer-card">
+      <div class="prayer-card-header">
+        <div class="prayer-card-title">Prayer Times</div>
+        <div class="prayer-date" id="prayer-date">Kansas City, MO</div>
+      </div>
+      <div class="prayer-row" id="row-fajr"><span class="prayer-name">Fajr</span><span class="prayer-time" id="t-fajr">–</span><span class="prayer-iqama">Iqama</span></div>
+      <div class="prayer-row" id="row-sunrise"><span class="prayer-name">Sunrise</span><span class="prayer-time" id="t-sunrise">–</span><span class="prayer-iqama"></span></div>
+      <div class="prayer-row" id="row-dhuhr"><span class="prayer-name">Dhuhr</span><span class="prayer-time" id="t-dhuhr">–</span><span class="prayer-iqama">Iqama</span></div>
+      <div class="prayer-row" id="row-asr"><span class="prayer-name">Asr</span><span class="prayer-time" id="t-asr">–</span><span class="prayer-iqama">Iqama</span></div>
+      <div class="prayer-row" id="row-maghrib"><span class="prayer-name">Maghrib</span><span class="prayer-time" id="t-maghrib">–</span><span class="prayer-iqama">At Sunset</span></div>
+      <div class="prayer-row" id="row-isha"><span class="prayer-name">Isha</span><span class="prayer-time" id="t-isha">–</span><span class="prayer-iqama">Iqama</span></div>
+      <div class="prayer-app-links">
+        <a href="https://apps.apple.com/gb/app/nuur/id1618718582" class="app-badge" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          App Store
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.cms.nuur" class="app-badge" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M3 20.5v-17c0-.83 1-.98 1.5-.5l14 8.5c.5.3.5 1 0 1.3l-14 8.5c-.5.48-1.5.33-1.5-.8z"/></svg>
+          Google Play
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- PILLARS -->
+<section class="pillars" id="pillars">
+  <div class="section-label">The Foundation</div>
+  <h2 class="section-heading">The Five Pillars of <em>Islam</em></h2>
+  <p class="section-sub">The core acts of worship that form the foundation of Muslim life, connecting the believer to Allah and to one another.</p>
+  <div class="pillars-grid">
+    <div class="pillar-item">
+      <div class="pillar-num">01</div>
+      <div class="pillar-icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+      <div class="pillar-name">Testimony</div><div class="pillar-arabic">الشهادة</div>
+      <p class="pillar-desc">There is no god but Allah, and Muhammad is His messenger.</p>
+    </div>
+    <div class="pillar-item">
+      <div class="pillar-num">02</div>
+      <div class="pillar-icon-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+      <div class="pillar-name">Prayer</div><div class="pillar-arabic">الصلاة</div>
+      <p class="pillar-desc">Five daily prayers at dawn, midday, afternoon, sunset, and night.</p>
+    </div>
+    <div class="pillar-item">
+      <div class="pillar-num">03</div>
+      <div class="pillar-icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+      <div class="pillar-name">Charity</div><div class="pillar-arabic">الزكاة</div>
+      <p class="pillar-desc">Annual giving of 2.5% to purify wealth and support those in need.</p>
+    </div>
+    <div class="pillar-item">
+      <div class="pillar-num">04</div>
+      <div class="pillar-icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9"/><path d="M18 3v6h-6"/></svg></div>
+      <div class="pillar-name">Fasting</div><div class="pillar-arabic">الصيام</div>
+      <p class="pillar-desc">Fasting during Ramadan from dawn to sunset — mercy and purification.</p>
+    </div>
+    <div class="pillar-item">
+      <div class="pillar-num">05</div>
+      <div class="pillar-icon-wrap"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="pillar-name">Pilgrimage</div><div class="pillar-arabic">الحج</div>
+      <p class="pillar-desc">The Hajj to Makkah — once in a lifetime for those who are able.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-geo"></div>
+  <div class="about-image-side">
+    <svg class="mosque-svg" viewBox="0 0 300 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="80" width="28" height="140" fill="rgba(184,151,58,.12)" stroke="rgba(184,151,58,.3)" stroke-width=".5"/>
+      <path d="M20 80 Q34 55 48 80" fill="rgba(184,151,58,.15)" stroke="rgba(184,151,58,.4)" stroke-width=".5"/>
+      <circle cx="34" cy="52" r="6" fill="rgba(184,151,58,.25)"/><line x1="34" y1="46" x2="34" y2="35" stroke="rgba(184,151,58,.5)" stroke-width="1"/>
+      <path d="M30 38 Q34 32 38 38" fill="rgba(184,151,58,.35)"/>
+      <rect x="252" y="80" width="28" height="140" fill="rgba(184,151,58,.12)" stroke="rgba(184,151,58,.3)" stroke-width=".5"/>
+      <path d="M252 80 Q266 55 280 80" fill="rgba(184,151,58,.15)" stroke="rgba(184,151,58,.4)" stroke-width=".5"/>
+      <circle cx="266" cy="52" r="6" fill="rgba(184,151,58,.25)"/><line x1="266" y1="46" x2="266" y2="35" stroke="rgba(184,151,58,.5)" stroke-width="1"/>
+      <path d="M262 38 Q266 32 270 38" fill="rgba(184,151,58,.35)"/>
+      <path d="M70 140 Q150 60 230 140" fill="rgba(184,151,58,.08)" stroke="rgba(184,151,58,.3)" stroke-width=".75"/>
+      <path d="M70 140 Q95 115 120 140" fill="rgba(184,151,58,.06)" stroke="rgba(184,151,58,.2)" stroke-width=".5"/>
+      <path d="M180 140 Q205 115 230 140" fill="rgba(184,151,58,.06)" stroke="rgba(184,151,58,.2)" stroke-width=".5"/>
+      <rect x="70" y="140" width="160" height="80" fill="rgba(184,151,58,.05)" stroke="rgba(184,151,58,.18)" stroke-width=".5"/>
+      <path d="M120 220 L120 185 Q135 170 150 185 L150 220" fill="rgba(184,151,58,.08)" stroke="rgba(184,151,58,.25)" stroke-width=".5"/>
+      <path d="M85 170 L85 158 Q92 152 99 158 L99 170" fill="rgba(184,151,58,.06)" stroke="rgba(184,151,58,.2)" stroke-width=".5"/>
+      <path d="M201 170 L201 158 Q208 152 215 158 L215 170" fill="rgba(184,151,58,.06)" stroke="rgba(184,151,58,.2)" stroke-width=".5"/>
+      <line x1="10" y1="220" x2="290" y2="220" stroke="rgba(184,151,58,.12)" stroke-width=".5"/>
+      <circle cx="150" cy="72" r="8" fill="none" stroke="rgba(184,151,58,.5)" stroke-width=".75"/>
+      <circle cx="154" cy="70" r="6" fill="rgba(13,66,39,.8)"/>
+      <line x1="150" y1="64" x2="150" y2="52" stroke="rgba(184,151,58,.5)" stroke-width=".75"/>
+    </svg>
+    <div class="about-overlay">
+      <div class="about-quote">"Islam has made the Muslim great — and the greatest Muslim is one who benefits others."</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-label">About Us</div>
+    <h2 class="section-heading">A Community of <em>Faith & Learning</em></h2>
+    <p class="about-body">Masjid Al Nuur Islamic Community Center is a tax-exempt nonprofit in Kansas City, Missouri, serving the Muslim community with worship, education, and outreach.</p>
+    <p class="about-body">Our masjid hosts a Qur'an school (Madrasa) for children ages 7 and up — boys and girls — and offers ongoing Islamic education every evening between Maghrib and Isha prayers.</p>
+    <div class="about-stats">
+      <div><div class="stat-num">5×</div><div class="stat-label">Daily Prayers</div></div>
+      <div><div class="stat-num">116+</div><div class="stat-label">Tafsiir Lectures</div></div>
+      <div><div class="stat-num">KC</div><div class="stat-label">Missouri Community</div></div>
+    </div>
+    <a href="https://www.masjidunuurkc.org/about-masjidunuur/" target="_blank" class="btn-outline" style="border-color:rgba(184,151,58,.3);color:#fff">Learn More →</a>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- AUDIO LIBRARY -->
+<section class="audio-library" id="audio">
+  <div class="section-label">Muxaadaro — Sheikh Saalax</div>
+  <h2 class="section-heading" style="color:#fff">Complete <em>Audio Library</em></h2>
+  <p class="section-sub">Every lecture and lesson from Masjid Al Nuur. Click any track to play it directly in your browser — no download needed.</p>
+
+  <div class="audio-tabs">
+    <button class="audio-tab active" data-tab="muxaadaro">Muxaadaro (9)</button>
+    <button class="audio-tab" data-tab="tafsiir">Tafsiir Qur'aan (116)</button>
+    <button class="audio-tab" data-tab="riyaadul">Riyaadul Saalixiin (30)</button>
+  </div>
+
+  <!-- MUXAADARO -->
+  <div class="audio-panel active" id="tab-muxaadaro">
+    <div class="audio-search-wrap">
+      <svg class="audio-search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="audio-search" placeholder="Search lectures..." oninput="filterAudio(this,'tab-muxaadaro')"/>
+    </div>
+    <div class="audio-list" id="list-muxaadaro"></div>
+  </div>
+
+  <!-- TAFSIIR -->
+  <div class="audio-panel" id="tab-tafsiir">
+    <div class="audio-search-wrap">
+      <svg class="audio-search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="audio-search" placeholder="Search Tafsiir..." oninput="filterAudio(this,'tab-tafsiir')"/>
+    </div>
+    <div class="audio-list" id="list-tafsiir"></div>
+  </div>
+
+  <!-- RIYAADUL SAALIXIIN -->
+  <div class="audio-panel" id="tab-riyaadul">
+    <div class="audio-search-wrap">
+      <svg class="audio-search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="audio-search" placeholder="Search Riyaadul Saalixiin..." oninput="filterAudio(this,'tab-riyaadul')"/>
+    </div>
+    <div class="audio-list" id="list-riyaadul"></div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- VIDEO -->
+<section class="video-section" id="video">
+  <div class="about-geo"></div>
+  <div class="section-label" style="position:relative;z-index:2">Maqal iyo Muuqaal — Sheikh Saalax</div>
+  <h2 class="section-heading" style="position:relative;z-index:2">Video <em>Lectures</em></h2>
+  <p class="section-sub" style="position:relative;z-index:2">Watch video lessons from Masjid Al Nuur, embedded directly from the original website.</p>
+  <div class="video-frame-wrap">
+    <div class="video-frame-header">
+      <span class="video-frame-title">Maqal iyo Muuqaal / Video — Masjid Al Nuur</span>
+      <a href="https://www.masjidunuurkc.org/maqal-iyo-muuqal-video/" class="video-open-link" target="_blank">Open Full Page →</a>
+    </div>
+    <iframe src="https://www.masjidunuurkc.org/maqal-iyo-muuqal-video/" title="Video Lectures" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div class="section-label">Our Offerings</div>
+  <h2 class="section-heading">Programs &amp; <em>Resources</em></h2>
+  <p class="section-sub">From Qur'anic studies to community events — a wide range of programs for all ages and backgrounds.</p>
+  <div class="programs-grid">
+    <div class="program-card">
+      <div class="program-card-top pc-quran"><div class="program-card-top-label">Qur'aan</div><div class="program-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div></div>
+      <div class="program-card-body"><div class="program-card-name">Qur'aan & Tafsiir</div><p class="program-card-desc">Structured Qur'anic study including Tafsiir and Subac — 116+ audio lectures available.</p><a href="#audio" class="program-link">Listen Now →</a></div>
+    </div>
+    <div class="program-card">
+      <div class="program-card-top pc-community"><div class="program-card-top-label">Kutub</div><div class="program-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div></div>
+      <div class="program-card-body"><div class="program-card-name">Islamic Texts</div><p class="program-card-desc">A library of Axadiith, Fiqi, Caqiida, Siiro, Naxwa and more — in Somali and Arabic.</p><a href="https://www.masjidunuurkc.org/riyaadul-saalixiin/" class="program-link" target="_blank">Browse Kutub →</a></div>
+    </div>
+    <div class="program-card">
+      <div class="program-card-top pc-youth"><div class="program-card-top-label">Madrasa</div><div class="program-icon"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div></div>
+      <div class="program-card-body"><div class="program-card-name">Youth Education</div><p class="program-card-desc">Qur'an school for children ages 7 and up. Boys and girls welcome. Evening classes daily.</p><a href="https://www.masjidunuurkc.org/about-masjidunuur/" class="program-link" target="_blank">Learn More →</a></div>
+    </div>
+    <div class="program-card">
+      <div class="program-card-top pc-audio"><div class="program-card-top-label">Muxaadaro</div><div class="program-icon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div></div>
+      <div class="program-card-body"><div class="program-card-name">Audio & Video</div><p class="program-card-desc">Lectures, khutbahs, and educational content in audio and video format. Learn at your pace.</p><a href="#audio" class="program-link">Listen →</a></div>
+    </div>
+    <div class="program-card">
+      <div class="program-card-top pc-events"><div class="program-card-top-label">Events</div><div class="program-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div></div>
+      <div class="program-card-body"><div class="program-card-name">News & Events</div><p class="program-card-desc">Latest community announcements, Ramadan programs, and special events.</p><a href="https://www.masjidunuurkc.org/news-events/" class="program-link" target="_blank">See Events →</a></div>
+    </div>
+    <div class="program-card">
+      <div class="program-card-top pc-dikri"><div class="program-card-top-label">Dikri</div><div class="program-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div></div>
+      <div class="program-card-body"><div class="program-card-name">Dikri & Devotion</div><p class="program-card-desc">Ahmadiyah, Qaadiriyah, Saalixiyah, Zayliciyah, and Qasaa'id — remembrance of Allah.</p><a href="https://www.masjidunuurkc.org/ahmadiyah/" class="program-link" target="_blank">Explore Dikri →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section class="donate-strip" id="donate">
+  <div>
+    <h2 class="donate-title"><strong>Your Sadaqah</strong><br>is your shade on the Day of Judgment.</h2>
+    <p class="donate-verse">Masjid Al Nuur is a 501(c)(3) tax-exempt organization. All donations are tax deductible.</p>
+  </div>
+  <a href="https://www.masjidunuurkc.org/" class="btn-donate" target="_blank">Donate Now →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-wrap">
+        <div class="footer-logo"><img src="https://www.masjidunuurkc.org/wp-content/uploads/2021/12/cropped-Slide1-2.png" alt="Logo"/></div>
+        <div class="footer-brand-name">Masjid Al Nuur ICC</div>
+      </div>
+      <p class="footer-tagline">Islamic Community Center of Kansas City — a place of worship, learning, and belonging.</p>
+      <div class="footer-address">
+        <strong>2639E E 11th Street</strong><br>Kansas City, Missouri 64127<br>United States of America<br><br>
+        <a href="https://www.masjidunuurkc.org/nala-soo-xiriir-contact-us/" style="color:var(--gold);text-decoration:none">Nala Soo Xiriir / Contact Us →</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Qur'aan & Kutub</div>
+      <ul class="footer-links">
+        <li><a href="https://www.masjidunuurkc.org/tafsiir/">Tafsiir</a></li>
+        <li><a href="https://www.masjidunuurkc.org/subac/">Subac</a></li>
+        <li><a href="https://www.masjidunuurkc.org/riyaadul-saalixiin/">Riyaadul Saalixiin</a></li>
+        <li><a href="https://www.masjidunuurkc.org/cumdatul-axkaam/">Cumdatul Axkaam</a></li>
+        <li><a href="https://www.masjidunuurkc.org/arbaciinu-nawawi/">Arbaciinu Nawawi</a></li>
+        <li><a href="https://www.masjidunuurkc.org/naxwa/">Naxwa</a></li>
+        <li><a href="https://www.masjidunuurkc.org/caqiida/">Caqiida</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Fiqi & Caqiida</div>
+      <ul class="footer-links">
+        <li><a href="https://www.masjidunuurkc.org/safiinatu-salaat/">Safiinatu Salaat</a></li>
+        <li><a href="https://www.masjidunuurkc.org/abu-shujaaca/">Abu Shujaaca</a></li>
+        <li><a href="https://www.masjidunuurkc.org/tawasul/">Tawasul</a></li>
+        <li><a href="https://www.masjidunuurkc.org/cilmu-faraaildh/">Cilmu Faraa'ildh</a></li>
+        <li><a href="https://www.masjidunuurkc.org/ahmadiyah/">Ahmadiyah</a></li>
+        <li><a href="https://www.masjidunuurkc.org/qaadiriyah/">Qaadiriyah</a></li>
+        <li><a href="https://www.masjidunuurkc.org/saalixiyah/">Saalixiyah</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Community</div>
+      <ul class="footer-links">
+        <li><a href="https://www.masjidunuurkc.org/about-masjidunuur/">About Masjid Al Nuur</a></li>
+        <li><a href="https://www.masjidunuurkc.org/board-of-directors/">Board of Directors</a></li>
+        <li><a href="https://www.masjidunuurkc.org/audios/">Audio Lectures</a></li>
+        <li><a href="https://www.masjidunuurkc.org/maqal-iyo-muuqal-video/">Video Lectures</a></li>
+        <li><a href="https://www.masjidunuurkc.org/news-events/">News & Events</a></li>
+        <li><a href="https://apps.apple.com/gb/app/nuur/id1618718582">Download iOS App</a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.cms.nuur">Download Android App</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Masjid Al Nuur Islamic Community Center of Kansas City. All Rights Reserved.</div>
+    <div class="footer-tax">501(c)(3) Tax-Exempt Organization</div>
+  </div>
+</footer>
+
+<!-- NOW PLAYING BAR -->
+<div class="now-playing" id="nowPlaying">
+  <audio id="mainPlayer"></audio>
+  <div class="now-playing-info">
+    <div class="now-playing-title" id="npTitle">—</div>
+    <div class="now-playing-cat" id="npCat">Masjid Al Nuur</div>
+  </div>
+  <div class="np-progress">
+    <input type="range" class="np-progress-bar" id="npProgress" value="0" min="0" max="100" step="0.1"/>
+  </div>
+  <div class="np-time" id="npTime">0:00 / 0:00</div>
+  <div class="now-playing-controls">
+    <button class="ctrl-btn" id="btnPrev" title="Previous" onclick="playAdjacentTrack(-1)">
+      <svg viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+    </button>
+    <button class="ctrl-btn play-pause" id="btnPlayPause" onclick="togglePlayPause()">
+      <svg id="ppIcon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+    </button>
+    <button class="ctrl-btn" id="btnNext" title="Next" onclick="playAdjacentTrack(1)">
+      <svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="4" x2="19" y2="20"/></svg>
+    </button>
+    <button class="ctrl-btn close-btn" onclick="stopPlayer()" title="Close">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+const BASE = 'https://www.masjidunuurkc.org/wp-content/uploads';
+
+const TRACKS = {
+  muxaadaro: [
+    {num:1, title:'Muxaadaro 1aad', sub:'Friday Khutbah', url:`${BASE}/2017/06/fridaykhutb.mp3`},
+    {num:2, title:'Muxaadaro 2aad', sub:'Friday Khutbah', url:`${BASE}/2017/06/FridayKhutbah.mp3`},
+    {num:3, title:'Muxaadaro 3aad', sub:'Khutbah Arabic', url:`${BASE}/2017/06/KhutbaArabic.mp3`},
+    {num:4, title:'Muxaadaro 4aad', sub:'Acmaal Lecture', url:`${BASE}/2017/06/Muhadaro-Acmaal.mp3`},
+    {num:5, title:'Muxaadaro 5aad', sub:'Islamic Lecture', url:`${BASE}/2017/06/muhadaro.mp3`},
+    {num:6, title:'Muxaadaro 6aad', sub:'Ramadan Day 6', url:`${BASE}/2017/06/MuhadaroDay6Ramadhan.mp3`},
+    {num:7, title:'Muxaadaro 7aad', sub:'Ramadan Day 7', url:`${BASE}/2017/06/MuhadaroDay7.mp3`},
+    {num:8, title:'Muxaadaro 8aad', sub:'Ramadan Day 10', url:`${BASE}/2017/06/MuhadaroDay10.mp3`},
+    {num:9, title:'Muxaadaro 9aad', sub:'Ramadan Lecture', url:`${BASE}/2017/06/MuhadaroRamadhan.mp3`},
+  ],
+  tafsiir: [
+    {num:1,  title:'Suuratul Naas-Nasri',           sub:'Tafsiir', url:`${BASE}/2016/10/Suuratu-An-Nas-1.mp3`},
+    {num:2,  title:'Suuratul Kafirun-Fiil',          sub:'Tafsiir', url:`${BASE}/2016/10/1.Tafsir-Suratul-Kafirun-cop.mp3`},
+    {num:3,  title:'Suuratul Humaza-Qaarica',        sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Humaza-Qaarica-3.mp3`},
+    {num:4,  title:'Suuratul Aadiyat-Bayyinah',     sub:'Tafsiir', url:`${BASE}/2016/10/2.-Suratul-Aadiyat-Bayyinah.mp3`},
+    {num:5,  title:'Suuratul Qadri-Tiin',            sub:'Tafsiir', url:`${BASE}/2016/10/3.-Suratul-Qadri-Tiin.mp3`},
+    {num:6,  title:'Suuratul Al-Sharh-Al-Lail',      sub:'Tafsiir', url:`${BASE}/2016/10/4.-Suratul-Sharxi-Leyl.mp3`},
+    {num:7,  title:'Suuratul Ash-Shams-Balad',       sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Shamsi-Balad.mp3`},
+    {num:8,  title:'Suuratul Fajr',                  sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Fajricopy-1.mp3`},
+    {num:9,  title:'Suuratul Ghashia-A\'ala',        sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Qaashiya-Aala-1.mp3`},
+    {num:10, title:'Suuratul Dhariq-Buruj',           sub:'Tafsiir', url:`${BASE}/2016/10/surat-wadhaariqcopy-1.mp3`},
+    {num:11, title:'Suuratul Inshiqaq-Al-Mutafifiin', sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Shaqat-Fiifiincopy.mp3`},
+    {num:12, title:'Suuratul Mutafifiin-Al-infidhar', sub:'Tafsiir', url:null},
+    {num:13, title:'Suuratul At-Takwiir',             sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Kuwirat.mp3`},
+    {num:14, title:'Suuratul Abasa',                  sub:'Tafsiir', url:null},
+    {num:15, title:'Suuratul An-Nazi\'at',            sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Naziatcopy-1.mp3`},
+    {num:16, title:'Suuratul An-Naba\'',              sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Nabba.mp3`},
+    {num:17, title:'Suuratul Mursalat',               sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Mursalat.mp3`},
+    {num:18, title:'Suuratul Insaan',                 sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Insaan.mp3`},
+    {num:19, title:'Suuratul Qiyama',                 sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Qiyama.mp3`},
+    {num:20, title:'Suuratul Mudathir',               sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Mudathir.mp3`},
+    {num:21, title:'Suuratul Muzamil',                sub:'Tafsiir', url:null},
+    {num:22, title:'Suuratul Jinni',                  sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Jinni.mp3`},
+    {num:23, title:'Suuratul Nuuh',                   sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Nuh.mp3`},
+    {num:24, title:'Suuratul Macaarij',               sub:'Tafsiir', url:null},
+    {num:25, title:'Suuratul Haaq',                   sub:'Tafsiir', url:null},
+    {num:26, title:'Suuratul Qalam',                  sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Qalam.mp3`},
+    {num:27, title:'Suuratul Mulki',                  sub:'Tafsiir', url:`${BASE}/2016/10/TafsirSuratulMulki.mp3`},
+    {num:28, title:'Suuratul Tahreem',                sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Taxriimcopy.mp3`},
+    {num:29, title:'Suuratul Dhalaq',                 sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Dhalaq.mp3`},
+    {num:30, title:'Suuratul Taqabun',                sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Taqaabun.mp3`},
+    {num:31, title:'Suuratul Munaafiqiin',            sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Munaafiquun.mp3`},
+    {num:32, title:'Suuratul Jumu\'a-Saf',            sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Jumuca-Saf.mp3`},
+    {num:33, title:'Suuratul Mumtahina',              sub:'Tafsiir', url:`${BASE}/2016/10/suuratul-mumtaxinnah.mp3`},
+    {num:34, title:'Suuratul Hashri Part 1',          sub:'Tafsiir', url:`${BASE}/2016/10/suuratul-mumtaxinnah.mp3`},
+    {num:35, title:'Suuratul Hashri Pt2-Mujadilah 1',sub:'Tafsiir', url:`${BASE}/2016/10/SuratulHashri-Mujadala-1.mp3`},
+    {num:36, title:'Suuratul Mujadilah Part 2',       sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Mujadala.mp3`},
+    {num:37, title:'Suuratul Hadiid Part 1',          sub:'Tafsiir', url:`${BASE}/2016/10/suratul-xadiid1-15.mp3`},
+    {num:38, title:'Suuratul Hadiid Pt2-Waqi\'a 1',  sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Hadid2.mp3`},
+    {num:39, title:'Suuratul Waqi\'a Part 1',         sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Waqiya-part1.mp3`},
+    {num:40, title:'Suuratul Waqi\'a Part 2',         sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-waqicapart2.mp3`},
+    {num:41, title:'Suuratul Rahman Part 1',          sub:'Tafsiir', url:`${BASE}/2016/10/suratul-alraxmaan.mp3`},
+    {num:42, title:'Suuratul Rahman Part 2',          sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Rahman2.mp3`},
+    {num:43, title:'Suuratul Qamar',                  sub:'Tafsiir', url:`${BASE}/2016/10/SURATULQAMAR.mp3`},
+    {num:44, title:'Suuratul Najmi Part 1',           sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Najmipart1.mp3`},
+    {num:45, title:'Suuratul Najmi Pt2-Dhuur',        sub:'Tafsiir', url:`${BASE}/2016/10/SuraNajmip2-Dhuur.mp3`},
+    {num:46, title:'Suuratul Thariyat',               sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Thariyat.mp3`},
+    {num:47, title:'Suuratul Qaaf Part 1',            sub:'Tafsiir', url:null},
+    {num:48, title:'Suuratul Qaaf Part 2',            sub:'Tafsiir', url:null},
+    {num:49, title:'Suuratul Hujurat Part 1',         sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Hujurat.mp3`},
+    {num:50, title:'Suuratul Hujurat Pt2-Fat-hi 1',  sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Fathi-2-1.mp3`},
+    {num:51, title:'Suuratul Fat-hi Part 2',          sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Fathi-2.mp3`},
+    {num:52, title:'Suuratul Muhammad Part 1',        sub:'Tafsiir', url:`${BASE}/2016/10/Suratu-Muhammad-1.mp3`},
+    {num:53, title:'Suuratul Muhammad Part 2',        sub:'Tafsiir', url:`${BASE}/2016/10/Suratu-Muhammadpart2.mp3`},
+    {num:54, title:'Suuratul Ahqaaf Part 1',          sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Ahqaafp1.mp3`},
+    {num:55, title:'Suuratul Ahqaaf Part 2',          sub:'Tafsiir', url:`${BASE}/2016/10/Suratul-Ahqaafpart2.mp3`},
+    {num:56, title:'Suuratul Jathiya Part 1',         sub:'Tafsiir', url:`${BASE}/2016/10/SuratulJathiya.mp3`},
+    {num:57, title:'Suuratul Jathiya Part 2',         sub:'Tafsiir', url:`${BASE}/2016/11/SuratulJathiyapart2.mp3`},
+    {num:58, title:'Suuratul Dukhaan Part 1',         sub:'Tafsiir', url:`${BASE}/2016/11/Suratu-Dukhaan-part1.mp3`},
+    {num:59, title:'Suuratul Dukhaan Part 2',         sub:'Tafsiir', url:`${BASE}/2016/11/SuratuDukhaanpart2.mp3`},
+    {num:60, title:'Suuratul Zukhruf Part 1',         sub:'Tafsiir', url:`${BASE}/2016/11/SuratuZukhrufpart1.mp3`},
+    {num:61, title:'Suuratul Zukhruf Part 1 (alt)',   sub:'Tafsiir', url:`${BASE}/2016/11/SuratuZukhrufpart1.mp3`},
+    {num:62, title:'Suuratul Zukhruf Part 2',         sub:'Tafsiir', url:`${BASE}/2016/11/SuratuZukhrufpart2.mp3`},
+    {num:63, title:'Suuratul Zukhruf Part 3',         sub:'Tafsiir', url:`${BASE}/2016/11/Suratu-ZukhrufPart3.mp3`},
+    {num:64, title:'Suuratul Shura Part 1',           sub:'Tafsiir', url:null},
+    {num:65, title:'Suuratul Shura Part 2',           sub:'Tafsiir', url:`${BASE}/2017/05/Suuratul-Ash-Shura.mp3`},
+    {num:66, title:'Suuratul Shura Part 3',           sub:'Tafsiir', url:`${BASE}/2017/05/Suratu-ShuraaPart3.mp3`},
+    {num:67, title:'Suuratul Fussilat Part 1',        sub:'Tafsiir', url:`${BASE}/2017/05/Suratu-FusilatPart1.mp3`},
+    {num:68, title:'Suuratul Fussilat Part 2',        sub:'Tafsiir', url:`${BASE}/2017/05/Suratu-FusilatPart2.mp3`},
+    {num:69, title:'Suuratul Fussilat Part 3',        sub:'Tafsiir', url:null},
+    {num:70, title:'Suuratul Qaafir Part 1',          sub:'Tafsiir', url:`${BASE}/2017/05/SurahQaafirPart1.mp3`},
+    {num:71, title:'Suuratul Qaafir Part 2',          sub:'Tafsiir', url:`${BASE}/2017/05/SuratuQaafirPart2.mp3`},
+    {num:72, title:'Suuratul Qaafir Part 3',          sub:'Tafsiir', url:`${BASE}/2017/05/Suratu-ShuraaPart3.mp3`},
+    {num:73, title:'Suuratul Qaafir Part 4',          sub:'Tafsiir', url:`${BASE}/2017/05/SuratuQaafirPart4.mp3`},
+    {num:74, title:'Suuratul Qaafir Part 5',          sub:'Tafsiir', url:`${BASE}/2017/05/SuratulQaafirPart5.mp3`},
+    {num:75, title:'Suuratul Zumar Part 1',           sub:'Tafsiir', url:`${BASE}/2017/06/TafsirSuratuZumar-Part-1.mp3`},
+    {num:76, title:'Suuratul Zumar Part 2',           sub:'Tafsiir', url:`${BASE}/2017/06/TafsirSuratuZumarPart2.mp3`},
+    {num:77, title:'Suuratul Zumar Part 3',           sub:'Tafsiir', url:`${BASE}/2017/06/Suuratul-Zumar-Part-3.mp3`},
+    {num:78, title:'Suuratul Zumar Part 4',           sub:'Tafsiir', url:`${BASE}/2017/06/Suratuzumarpart4.mp3`},
+    {num:79, title:'Suuratul Saad Part 1',            sub:'Tafsiir', url:`${BASE}/2017/07/Suuratul-Sad.mp3`},
+    {num:80, title:'Suuratul Saad Part 2',            sub:'Tafsiir', url:`${BASE}/2017/07/Suuratul-Sad-Part-2.mp3`},
+    {num:81, title:'Suuratul Saad Part 3',            sub:'Tafsiir', url:`${BASE}/2017/07/Suratu-Saad-part-3.mp3`},
+    {num:82, title:'Suuratul As-Saaffat Part 1',      sub:'Tafsiir', url:`${BASE}/2017/08/SuratuSaafaatpart1.mp3`},
+    {num:83, title:'Suuratul As-Saaffat Part 2',      sub:'Tafsiir', url:`${BASE}/2017/08/SuratuSaafaatpart2.mp3`},
+    {num:84, title:'Suuratul As-Saaffat Part 3',      sub:'Tafsiir', url:`${BASE}/2017/08/Suratusaafatpart3.mp3`},
+    {num:85, title:'Suuratul As-Saaffat Part 4',      sub:'Tafsiir', url:`${BASE}/2017/08/SuratuSaafaatLast.mp3`},
+    {num:86, title:'Suuratul Ya-Seen Part 1',         sub:'Tafsiir', url:`${BASE}/2017/08/Suuratul-Ya-Seen-Part-1.mp3`},
+    {num:87, title:'Suuratul Ya-Seen Part 2',         sub:'Tafsiir', url:`${BASE}/2017/08/SuratuYaasinPart2.mp3`},
+    {num:88, title:'Suuratul Ya-Seen Part 3',         sub:'Tafsiir', url:`${BASE}/2017/08/Suuratul-Ya-Seen-Part-3.mp3`},
+    {num:89, title:'Suuratul Fatir Part 1',           sub:'Tafsiir', url:null},
+    {num:90, title:'Suuratul Fatir Part 2',           sub:'Tafsiir', url:`${BASE}/2017/08/Suuratul-Fatir-Part-2.mp3`},
+    {num:91, title:'Suuratul Fatir Part 3',           sub:'Tafsiir', url:`${BASE}/2017/09/SuratuFatirPart3.mp3`},
+    {num:92, title:'Suuratul Saba Part 1',            sub:'Tafsiir', url:`${BASE}/2017/09/Suratu-Saba-part-1.mp3`},
+    {num:93, title:'Suuratul Saba Part 2',            sub:'Tafsiir', url:`${BASE}/2017/09/Suratu-Saba-Part-2.mp3`},
+    {num:94, title:'Suuratul Saba Part 3',            sub:'Tafsiir', url:`${BASE}/2017/09/Suratu-SabaPart3.mp3`},
+    {num:95, title:'Suuratul Ahzab Part 1',           sub:'Tafsiir', url:`${BASE}/2017/09/Suratu-Ahzab-part-1.mp3`},
+    {num:96, title:'Suuratul Ahzab Part 2',           sub:'Tafsiir', url:`${BASE}/2017/09/Suratu-Ahzab-part-2.mp3`},
+    {num:97, title:'Suuratul Ahzab Part 3',           sub:'Tafsiir', url:`${BASE}/2017/10/Suratu-Ahzab-Part-3.mp3`},
+    {num:98, title:'Suuratul Ahzab Part 4',           sub:'Tafsiir', url:`${BASE}/2017/10/Suratu-Ahzab-Part-4.mp3`},
+    {num:99, title:'Suuratul Sajdah Part 1',          sub:'Tafsiir', url:`${BASE}/2017/10/Suratu-Sajdah.mp3`},
+    {num:100,title:'Suuratul Luqman Part 1',          sub:'Tafsiir', url:`${BASE}/2017/10/Suratu-Luqman-part-1.mp3`},
+    {num:101,title:'Suuratul Luqman Part 2',          sub:'Tafsiir', url:`${BASE}/2017/10/Suratu-Luqman-part-2.mp3`},
+    {num:112,title:'Suuratul Room Part 1',            sub:'Tafsiir', url:`${BASE}/2017/11/Suratu-Ruum-Part1.mp3`},
+    {num:113,title:'Suuratul Room Part 2',            sub:'Tafsiir', url:`${BASE}/2017/11/Suuratul-Room-Part-2.mp3`},
+    {num:114,title:'Suuratul Ankaboot Part 1',        sub:'Tafsiir', url:`${BASE}/2017/11/SuratuAnkabutPart1.mp3`},
+    {num:115,title:'Suuratul Ankaboot Part 2',        sub:'Tafsiir', url:`${BASE}/2017/11/Suratu-Ankabut-Part-2.mp3`},
+    {num:116,title:'Suuratul Ankaboot Part 3',        sub:'Tafsiir', url:`${BASE}/2017/11/Suuratul-Ankaboot-Part-3.mp3`},
+  ],
+  riyaadul: Array.from({length:30},(_,i)=>({
+    num:i+1, title:`Casharka ${i+1}aad`, sub:'Riyaadul Saalixiin',
+    url:`${BASE}/2016/10/${String(i+1).padStart(2,'0')}-riyaal-sheekh-saalax.mp3`
+  }))
+};
+
+// Flatten all tracks for prev/next navigation
+let currentTrackId = null; // 'tab-section-index'
+let isPlaying = false;
+const player = document.getElementById('mainPlayer');
+
+function renderList(listId, tracks) {
+  const container = document.getElementById(listId);
+  const section = listId.replace('list-','');
+  container.innerHTML = tracks.map((t,i) => `
+    <div class="audio-item" id="item-${section}-${i}" data-search="${t.title.toLowerCase()} ${t.sub.toLowerCase()}">
+      <div class="audio-num-badge">${String(t.num).padStart(2,'0')}</div>
+      <div class="audio-info">
+        <div class="audio-title">${t.title}</div>
+        <div class="audio-subtitle">${t.sub}</div>
+      </div>
+      ${t.url ? `
+        <button class="audio-play-btn" onclick="playTrack('${section}',${i})" title="Play">
+          <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3" fill="none"/></svg>
+        </button>` : `
+        <div class="audio-unavail" title="Not available">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>`}
+    </div>
+  `).join('');
+}
+
+renderList('list-muxaadaro', TRACKS.muxaadaro);
+renderList('list-tafsiir', TRACKS.tafsiir);
+renderList('list-riyaadul', TRACKS.riyaadul);
+
+function playTrack(section, index) {
+  const track = TRACKS[section][index];
+  if (!track || !track.url) return;
+
+  // Remove old playing state
+  if (currentTrackId) {
+    const [ps, pi] = currentTrackId.split('-');
+    const old = document.getElementById(`item-${ps}-${pi}`);
+    if (old) old.classList.remove('playing');
+  }
+
+  currentTrackId = `${section}-${index}`;
+  const item = document.getElementById(`item-${section}-${index}`);
+  if (item) item.classList.add('playing');
+
+  player.src = track.url;
+  player.play().catch(()=>{});
+  isPlaying = true;
+  updatePlayPauseIcon();
+
+  document.getElementById('npTitle').textContent = track.title;
+  document.getElementById('npCat').textContent = track.sub + ' — Sheikh Saalax';
+  document.getElementById('nowPlaying').classList.add('visible');
+
+  // Scroll item into view
+  if (item) item.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+function playAdjacentTrack(dir) {
+  if (!currentTrackId) return;
+  const [section, idxStr] = currentTrackId.split('-');
+  let idx = parseInt(idxStr) + dir;
+  const list = TRACKS[section];
+  // skip unavailable
+  while (idx >= 0 && idx < list.length && !list[idx].url) idx += dir;
+  if (idx >= 0 && idx < list.length) playTrack(section, idx);
+}
+
+function togglePlayPause() {
+  if (player.paused) { player.play(); isPlaying=true; }
+  else { player.pause(); isPlaying=false; }
+  updatePlayPauseIcon();
+}
+
+function updatePlayPauseIcon() {
+  document.getElementById('ppIcon').innerHTML = isPlaying
+    ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+    : '<polygon points="5 3 19 12 5 21 5 3"/>';
+}
+
+function stopPlayer() {
+  player.pause(); player.src = '';
+  isPlaying = false;
+  if (currentTrackId) {
+    const [ps, pi] = currentTrackId.split('-');
+    const old = document.getElementById(`item-${ps}-${pi}`);
+    if (old) old.classList.remove('playing');
+    currentTrackId = null;
+  }
+  document.getElementById('nowPlaying').classList.remove('visible');
+}
+
+player.addEventListener('ended', () => playAdjacentTrack(1));
+player.addEventListener('pause', () => { isPlaying=false; updatePlayPauseIcon(); });
+player.addEventListener('play',  () => { isPlaying=true;  updatePlayPauseIcon(); });
+
+const npProgress = document.getElementById('npProgress');
+player.addEventListener('timeupdate', () => {
+  if (!player.duration) return;
+  const pct = (player.currentTime / player.duration) * 100;
+  npProgress.value = pct;
+  document.getElementById('npTime').textContent = fmt(player.currentTime)+' / '+fmt(player.duration);
+});
+npProgress.addEventListener('input', e => {
+  if (player.duration) player.currentTime = (e.target.value/100)*player.duration;
+});
+
+function fmt(s) {
+  s = Math.floor(s);
+  return Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60;
+}
+
+// Tab switching
+document.querySelectorAll('.audio-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.audio-tab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.audio-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Search
+function filterAudio(input, panelId) {
+  const q = input.value.toLowerCase();
+  document.querySelectorAll(`#${panelId} .audio-item`).forEach(item => {
+    item.style.display = item.dataset.search.includes(q) ? '' : 'none';
+  });
+}
+
+// Prayer times
+async function loadPrayer() {
+  try {
+    const t = new Date();
+    const res = await fetch(`https://api.aladhan.com/v1/timings/${t.getDate()}-${t.getMonth()+1}-${t.getFullYear()}?latitude=39.0997&longitude=-94.5786&method=2`);
+    const data = await res.json();
+    const pt = data.data.timings;
+    const ids = {fajr:'Fajr',sunrise:'Sunrise',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'};
+    Object.entries(ids).forEach(([id,key])=>{
+      const el = document.getElementById('t-'+id);
+      if(el) el.textContent = fmtTime(pt[key]);
+    });
+    const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    document.getElementById('prayer-date').innerHTML=`${days[t.getDay()]}<br>${months[t.getMonth()]} ${t.getDate()}, ${t.getFullYear()}`;
+    highlightPrayer(pt);
+  } catch(e){}
+}
+function fmtTime(t){const[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';return`${h%12||12}:${String(m).padStart(2,'0')} ${ap}`}
+function highlightPrayer(pt){
+  const now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  const rows=[{id:'fajr',t:pt.Fajr},{id:'dhuhr',t:pt.Dhuhr},{id:'asr',t:pt.Asr},{id:'maghrib',t:pt.Maghrib},{id:'isha',t:pt.Isha}];
+  let last='fajr';
+  rows.forEach(r=>{const[h,m]=r.t.split(':').map(Number);if(nm>=h*60+m)last=r.id});
+  document.querySelectorAll('.prayer-row').forEach(r=>r.classList.remove('active'));
+  const el=document.getElementById('row-'+last);
+  if(el)el.classList.add('active');
+}
+loadPrayer();
+</script>
+</body>
+</html>
